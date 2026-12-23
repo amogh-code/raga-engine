@@ -25,7 +25,7 @@ export class Composer {
     this.rest = parseWeights(book.rest); this.open = parseWeights(book.open);
     this.bank = book.phrases ? book.phrases.map(parsePhrase) : [];
     this.scale = book.notes.split(' ');
-    this.t = 0; this.last = null; this.line = []; // line = the unbroken melody of the tune section, repeats left out
+    this.t = 0; this.last = null; this.soft = 0; this.line = []; // line = the unbroken melody of the tune section, repeats left out
   }
   restW(p) { return this.rest[letter(p)] || 0; }
   node(p) { return this.A.index.get(String(p)); }
@@ -184,7 +184,7 @@ export class Composer {
     for (let i = 1; i < n; i++) moves.push(!(slots[i][2] === 'ri' || (repeats && !strong(i) && this.r.chance(repeats))));
     const at = [0]; moves.forEach((m, i) => { if (m) at.push(i + 1); });
     const len = at.length;
-    const shape = (k, p) => Math.exp(-(((p - target(at[k] / (n - 1))) / sigma) ** 2)) * (strong(at[k]) ? this.restW(p) * (letter(p) === this.book.vadi ? 2 : 1) : 1);
+    const shape = (k, p) => Math.exp(-(((p - target(at[k] / (n - 1))) / sigma) ** 2)) * (strong(at[k]) ? (this.restW(p) + this.soft) * (letter(p) === this.book.vadi ? 2 : 1) : 1);
     let starts;
     if (hist && hist.length) {
       const h = A.follow(this.recent(hist));
@@ -243,7 +243,7 @@ export class Composer {
     for (let k = 0; k < 400 && !tune; k++) {
       const s = this.startNote(mid - 2), y = this.r.range(-1.5, 2);
       const line = this.fill(g.slots, { first: this.node(s) === undefined ? 0 : s, target: x => (x < lead ? s + (king - s) * (x / lead) : king + y * 2 * Math.sin((x - lead) / (1 - lead) * Math.PI * 1.5) - (king - s) * ((x - lead) / (1 - lead)) * .8),
-        strong, repeats: .18, sigma: 2.9 + Math.min(k / 12, 6) });
+        strong, repeats: .18, sigma: 2.9 + Math.min(k / 12, 6) }); if (k === 200) this.soft = .02; // a home-made raga may not reach its resting notes in time
       if (line && round(line, samAt) && new Set(line).size >= Math.min(5 - k / 20, this.scale.length)) tune = line;
     }
     for (let k = 0; k < 200 && !anta; k++) {
@@ -288,7 +288,7 @@ export class Composer {
       const leadIn = () => this.place(lineOf.slice(0, nM), g.slots.slice(0, nM), t0 + back * beat, beat, { section: 'gat' }).notes;
       if (what === 'tune' || what === 'antara') {
         const src = what === 'antara' ? tn.anta : tn.tune;
-        notes = this.place(src.slice(nM), bodySlots, t0, beat, { section: 'gat', rests: bodySlots.map((s, i) => sitarRests(i + nM)) }).notes;
+        notes = this.place(src.slice(nM), bodySlots, t0, beat, { section: 'gat', rests: bodySlots.map((s, i) => sitarRests(i + nM) && this.restW(src[i + nM]) > 0) }).notes;
         if (nextWhat) notes = notes.concat(leadIn());
       } else if (what === 'vistar' || what === 'taan' || what === 'taan4') {
         const per = what === 'taan4' ? 4 : 2, n = back * per, slots = [];

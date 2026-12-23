@@ -1,0 +1,41 @@
+{
+  "title": "Raga Mahal",
+  "words": "Singing palace",
+  "what": ["A palace where every window is a note, and every raga has rules about which one opens next.", "Twelve small rooms take you from finding your first note to starting a full concert from your own phrase. Then 28 ragas are composed live, by their own rules, and you can build one that never existed."],
+  "pictures": [
+    { "src": "shots/concert.jpg", "say": "Yaman, sung live" },
+    { "src": "shots/ticket.jpg", "say": "Fined for climbing from Ga" },
+    { "src": "shots/three.jpg", "say": "The sum behind every ending" },
+    { "src": "shots/build.jpg", "say": "Brick up a new raga" }
+  ],
+  "use": ["Touch the sun to hear a concert.", "Go to Learn and play the twelve rooms in order.", "In Play, press any open window. Break a rule and you get a fine, with its source.", "In Build, brick up windows until you have a raga of your own, then share the address."],
+  "built": [
+    "Each raga is a small rule book turned into a map of legal next notes. Phrases are drawn only from that map, so a wrong note cannot be written.",
+    "A second program, written separately, re-reads the finished music. It read 2.2 million notes across all 28 ragas and found no broken rule.",
+    "The sitar and drone are a stretched string solved with physics, buzzing against a curved bridge. The tabla is built from the partials of a drum. Nothing is a recording.",
+    "The triple ending is arithmetic: three phrases and two gaps always fill 33 quarter-beats, so the last stroke lands on beat one.",
+    "There is no language model and no trained network inside."
+  ],
+  "stack": [
+    { "name": "JavaScript modules", "why": "the whole engine, with no framework and no build step" },
+    { "name": "AudioWorklet", "why": "solves the strings sample by sample while you listen" },
+    { "name": "Canvas", "why": "draws the palace and the ribbon of melody" },
+    { "name": "Web Workers", "why": "prepare the drone and save concerts as sound files" },
+    { "name": "Jaini and Anek", "why": "lettering based on old Jain manuscripts, with a clear partner for small labels" }
+  ],
+  "research": [
+    { "text": "Most rules come from essays that compare how masters actually sang each raga.", "source": "Rajan P. Parrikar, Music Archive", "url": "https://www.parrikar.org/hindustani/" },
+    { "text": "116 old compositions were read by the checker. In Bhairav and Poorvi about 92 in 100 notes passed without a remark, in Todi 86. It named the right raga out of 28 for 111 of 116. Four files that look mislabelled are left out of the percentages.", "source": "V. N. Bhatkhande, Kramik Pustak Malika vol. 2, SANGEET dataset by Misra and others", "url": "https://github.com/cmisra/sangeet" },
+    { "text": "The structure of a performance, and what makes Yaman and Bhairav themselves.", "source": "David Clarke, Rāgs Around the Clock", "url": "https://books.openbookpublishers.com/10.11647/obp.0313.04.pdf" },
+    { "text": "King and second notes, and the hour of each raga.", "source": "National Institute of Open Schooling, Hindustani Music", "url": "https://www.nios.ac.in/media/documents/Hindustani_Music_242/hindustanimusictheorybook1/HMB1Ch2.pdf" },
+    { "text": "How three repeats land on beat one.", "source": "Wikipedia, Tihai", "url": "https://en.wikipedia.org/wiki/Tihai" }
+  ],
+  "limits": [
+    "It knows the grammar of a raga, not the poetry. That takes a teacher and years.",
+    "Teachers and schools disagree. These rule books follow the sources they name.",
+    "Only Bhairav, Todi and Poorvi were tested against real compositions. Two rules were softened after seeing that data, so it was not a fully blind test.",
+    "No trained musician has reviewed the sound or the rule books yet.",
+    "Tested in Chrome at desktop and phone sizes, not yet on a real phone or in Safari."
+  ],
+  "know": ["A raga is a set of moves, not a scale.", "Two ragas can share every note and still be strangers.", "Three times a phrase plus two gaps can land you exactly on beat one."]
+}

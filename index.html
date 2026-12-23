@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raga Mahal: the raga engine</title>
+<meta name="description" content="A palace where every window is a note. Learn how ragas work by playing, hear 28 of them composed live by their own rules, and build one yourself.">
+<meta property="og:title" content="Raga Mahal"><meta property="og:description" content="A palace where every window is a note and every raga has rules about which one opens next."><meta property="og:image" content="https://amogh-code.github.io/raga-engine/shots/card.png">
+<meta name="theme-color" content="#8C1830">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="name" class="plain" aria-label="Choose a raga"><span id="deva" lang="hi"></span><span id="latin"></span></button>
+  <nav aria-label="Rooms">
+    <button data-go="listen" data-touch><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><b>Listen</b></button>
+    <button data-go="learn" data-touch><svg viewBox="0 0 24 24"><path d="M3 21v-5h5v-5h5V6h5V2h3v19z"/></svg><b>Learn</b></button>
+    <button data-go="play" data-touch><svg viewBox="0 0 24 24"><path d="M5 22V10a7 7 0 0114 0v12zM12 6v16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><b>Play</b></button>
+    <button data-go="build" data-touch><svg viewBox="0 0 24 24"><path d="M2 5h9v6H2zM13 5h9v6h-9zM2 13h5v6H2zM9 13h8v6H9zM19 13h3v6h-3z"/></svg><b>Build</b></button>
+  </nav>
+</header>
+<main id="painting">
+  <canvas id="stage" tabindex="0" role="application" aria-label="A palace tower. Each window is a note. In the Play room use keys A to J for the middle octave, Q to U above, Z to M below."></canvas>
+  <h1 id="big">Wake the palace.</h1>
+  <p id="say" aria-live="polite"></p>
+  <div id="room"></div>
+  <div id="slip" hidden></div>
+</main>
+<footer>
+  <div id="day" role="group" aria-label="Ragas by hour of the day"></div>
+  <div id="tools">
+    <button id="again" data-touch aria-label="New music, same raga" title="New music, same raga"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="8" r="1.9"/><circle cx="16" cy="16" r="1.9"/><circle cx="12" cy="12" r="1.9"/></svg></button>
+    <button id="long" data-touch aria-pressed="false" aria-label="Long concert" title="Long concert, 6 minutes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 6v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <button id="rules" data-touch aria-label="The rules of this raga" title="The rules, and where they come from"><svg viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zv14" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <button id="share" data-touch aria-label="Copy a link to exactly this music" title="Copy a link to exactly this music"><svg viewBox="0 0 24 24"><path d="M9 15l6-6M10 6l2-2a5 5 0 017 7l-2 2M14 18l-2 2a5 5 0 01-7-7l2-2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <button id="save" data-touch aria-label="Save as a sound file" title="Save as a sound file"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+</footer>
+<dialog id="book"><button class="x" aria-label="Close">×</button><div id="pages"></div></dialog>
+<script type="module" src="ui/main.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

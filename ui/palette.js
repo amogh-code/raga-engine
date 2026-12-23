@@ -1,0 +1,12 @@
+// Flat pigments for the eight three-hour watches of the day, 6 am first.
+export const PAL = [
+  { sky: '#F2A9A8', cloud: '#FFF3E2', hill: '#4F8464', hill2: '#3B6B52', wall: '#FFEFCB', trim: '#B81F3C', dark: '#3B1026', shut: '#2B6E73', lit: '#FFD23F', ink: '#3A0E22', rib: '#7D1238', frame: '#8C1830', strip: '#F6C433', on: '#FFF3E2', body: '#C2272D', orb: '#FFD23F' },
+  { sky: '#F6CB3C', cloud: '#FFF9E6', hill: '#2F7D55', hill2: '#1F6243', wall: '#FFFAEA', trim: '#BF1F38', dark: '#2A1230', shut: '#1E5CA5', lit: '#FFE26A', ink: '#2B1230', rib: '#1C2C78', frame: '#7C1630', strip: '#FFF1C2', on: '#FFF6DC', body: '#1E5CA5', orb: '#C8102E' },
+  { sky: '#8DD0C6', cloud: '#F7FFFB', hill: '#DDB23A', hill2: '#B98F22', wall: '#FBF7EA', trim: '#D93A74', dark: '#0F2B33', shut: '#17685A', lit: '#FFDF57', ink: '#0F2B33', rib: '#0F2F4A', frame: '#17514A', strip: '#FFE07A', on: '#F2FFFA', body: '#D93A74', orb: '#FFF3B0' },
+  { sky: '#DB6F8E', cloud: '#FFE9D8', hill: '#7A3C74', hill2: '#5C2A5A', wall: '#FBE0B4', trim: '#5E1747', dark: '#2A0822', shut: '#25567F', lit: '#FFD95A', ink: '#2A0822', rib: '#3A0B2E', frame: '#4B1140', strip: '#FFC94B', on: '#FFEBD9', body: '#25567F', orb: '#FFE07A' },
+  { sky: '#B3202F', cloud: '#F6C46E', hill: '#5B0F24', hill2: '#420918', wall: '#F6C46E', trim: '#FFF0D2', dark: '#23070F', shut: '#1B6468', lit: '#FFF3C4', ink: '#23070F', rib: '#FFE7B3', frame: '#280A17', strip: '#EDB02B', on: '#FFE9C9', body: '#1B6468', orb: '#F6C46E', night: .3 },
+  { sky: '#1F4C98', cloud: '#A9C4EE', hill: '#143467', hill2: '#0E2750', wall: '#F2EEE2', trim: '#D3A01F', dark: '#0A1634', shut: '#A11F31', lit: '#FFD84D', ink: '#0A1634', rib: '#FFD84D', frame: '#0D234B', strip: '#E9C15A', on: '#EAF1FF', body: '#A11F31', orb: '#F7F3DF', night: 1 },
+  { sky: '#161B40', cloud: '#5B6AA8', hill: '#0E122B', hill2: '#090C1F', wall: '#8494CF', trim: '#D5DEFA', dark: '#070918', shut: '#3C2C72', lit: '#F4F0FF', ink: '#070918', rib: '#F0EEFF', frame: '#070A1C', strip: '#8494CF', on: '#DDE4FF', body: '#3C2C72', orb: '#F0EEFF', night: 1 },
+  { sky: '#4A2D7D', cloud: '#C9A6E6', hill: '#2B1950', hill2: '#1F113C', wall: '#EBAAC1', trim: '#FBE5B8', dark: '#190B30', shut: '#266A84', lit: '#FFEFB0', ink: '#190B30', rib: '#FFDCE6', frame: '#23113D', strip: '#EBAAC1', on: '#F9E3EE', body: '#266A84', orb: '#FBE5B8', night: .7 },
+];
+export const watchOf = hour => Math.floor((((hour - 6) % 24) + 24) % 24 / 3);

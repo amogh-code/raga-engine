@@ -61,6 +61,9 @@ export class Band {
     for (const d of drone || []) this.beats.push({ t: d.t, amp: d.amp, bol: 'chik' });
     this.beats.sort((a, b) => a.t - b.t);
   }
+  swap({ curve, hits }) { // same music, other instrument, from this moment on
+    this.curve = curve; this.curveLen = curve.length; this.hits = hits; this.hi = 0; this.string.on = false; this.string.N = 0;
+  }
   curveAt(t) {
     const x = t / DT, i = x | 0;
     if (!this.curve || i < 0 || i >= this.curveLen) return NaN;
@@ -80,9 +83,9 @@ export class Band {
   off() { if (this.voice === 'flute') this.gate = 0; }
   hit(bol, amp = .8, at = this.t) { // tabla or rhythm strings
     const k = this.kit; if (!k) return;
-    if (bol === 'chik') { this.add(k.one, amp * .3, -.25, 'lead'); this.add(k.two, amp * .22, -.1, 'lead', .011); return; }
+    if (bol === 'chik') { this.add(k.one, amp * .26, -.25, 'lead'); this.add(k.two, amp * .16, -.1, 'lead', .011); return; }
     const x = k[bol]; if (!x) return;
-    this.add(x, amp * .62, bol === 'ghe' || bol === 'ka' ? -.22 : bol === 'dha' || bol === 'dhin' ? 0 : .2, 'tabla');
+    this.add(x, amp * .7, bol === 'ghe' || bol === 'ka' ? -.22 : bol === 'dha' || bol === 'dhin' ? 0 : .2, 'tabla');
   }
   add(x, g, pan, bus, delay = 0, rate = 1, keep = false) { this.play.push({ x, i: -delay * this.fs, g, l: Math.cos((pan + 1) * Math.PI / 4), r: Math.sin((pan + 1) * Math.PI / 4), bus, rate, keep }); }
   setDrone(on) { if (on && !this.droneOn) { this.droneT = this.clock || 0; this.droneI = 0; } this.droneOn = on; }
@@ -96,7 +99,7 @@ export class Band {
         this.level += .06 * (this.want - this.level);
         if (this.droneOn && this.kit && this.clock >= this.droneT) {
           const j = this.droneI++ % 4, d = 1 + (j === 2 ? .0006 : j === 1 ? -.0005 : 0);
-          this.add(j === 0 ? this.kit.first : j === 3 ? this.kit.low : this.kit.mid, (j === 3 ? .33 : j === 0 ? .27 : .25), [-.4, .3, .5, -.12][j], 'drone', 0, d, true);
+          this.add(j === 0 ? this.kit.first : j === 3 ? this.kit.low : this.kit.mid, (j === 3 ? .78 : j === 0 ? .64 : .6), [-.4, .3, .5, -.12][j], 'drone', 0, d, true);
           this.droneT = this.clock + DRONE_GAP * (j === 3 ? 1.35 : 1);
         }
       }
@@ -125,7 +128,7 @@ export class Band {
           const nz = this.ns / 2147483648, f = this.hz, hi = Math.min(1, 520 / f);
           this.ph += f * dt; if (this.ph > 1) this.ph -= 1;
           const a = 2 * Math.PI * this.ph, w = this.wind, breath = this.br.run(nz) * (.1 + .5 * this.chiff);
-          dry = this.air.run((Math.sin(a) + (.16 + .1 * hi) * w * Math.sin(2 * a + .3) + .11 * hi * Math.sin(3 * a + 1) + .035 * hi * Math.sin(4 * a)) * w * (1 + .05 * nz) + breath * w) * .34;
+          dry = this.air.run((Math.sin(a) + (.16 + .1 * hi) * w * Math.sin(2 * a + .3) + .11 * hi * Math.sin(3 * a + 1) + .035 * hi * Math.sin(4 * a)) * w * (1 + .05 * nz) + breath * w) * .2;
         }
       } else {
         if (sounding) this.hz = this.sa * 2 ** (c / 1200);
@@ -134,7 +137,7 @@ export class Band {
         this.env += (q > this.env ? .004 : .00011) * (q - this.env);
         x *= .5 * Math.pow(this.env + .012, -.38);
         for (let k = 0; k < 4; k++) x = this.body[k].run(x);
-        dry = x * .8;
+        dry = x * 2.9;
       }
       dry *= this.now.lead;
       let fl = 0, fr = 0;
