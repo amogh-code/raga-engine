@@ -38,7 +38,7 @@ No recordings, no language model, no trained network.
 
 ```
 python3 -m http.server     # then open localhost:8000
-node --test test/          # rules and concerts; SEEDS=200 for the long version
+node --test test/*.test.mjs          # rules and concerts; SEEDS=200 for the long version
 ```
 
 `test/bhatkhande/` compares the checker with 116 compositions from the [SANGEET dataset](https://github.com/cmisra/sangeet), which is not included here.
