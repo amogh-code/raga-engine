@@ -1,6 +1,7 @@
 {
   "title": "Raga Mahal",
   "words": "Singing palace",
+  "play": "play.html",
   "what": ["A palace where every window is a note, and every raga has rules about which one opens next.", "Twelve small rooms take you from finding your first note to starting a full concert from your own phrase. Then 28 ragas are composed live, by their own rules, and you can build one that never existed."],
   "pictures": [
     { "src": "shots/concert.jpg", "say": "Yaman, sung live" },

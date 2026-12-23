@@ -60,3 +60,7 @@ It knows the grammar, not the poetry. Teachers and schools disagree, and these b
 Built by Amogh Sai Krishnan. [All my cool projects](https://amogh-code.github.io/)
 
 Fonts: Jaini and Anek Latin by Ek Type, SIL Open Font License.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.
